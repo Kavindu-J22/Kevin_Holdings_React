@@ -34,7 +34,7 @@ function Logo({dark=false,large=false}) {
 }
 function Crop({crop, image='products', label, className=''}) {
   const [x,y,r,b]=crop,w=r-x,h=b-y;
-  return <div className={'photo-crop '+className} style={{aspectRatio:w+'/'+h,'--crop-ratio':w/h}}><img src={'/assets/'+image+'.webp'} alt={label} loading="lazy" style={{width:1024/w*100+'%',left:-x/w*100+'%',top:-y/h*100+'%'}}/></div>;
+  return <div className={'photo-crop '+className} style={{aspectRatio:w+'/'+h,'--crop-ratio':w/h}}><img src={'/assets/'+image+'.webp'} alt={label} loading="eager" decoding="async" style={{width:1024/w*100+'%',left:0,top:0,transform:'translate('+(-x/1024*100)+'%,'+(-y/1536*100)+'%)'}}/></div>;
 }
 function WhatsApp({message,children,className='',...rest}) {return <a className={className} href={whatsapp(message)} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>;}
 function App(){
@@ -47,7 +47,7 @@ function App(){
   const [phone,setPhone]=useState('');
   const [details,setDetails]=useState('');
   const [showAll,setShowAll]=useState(false);
-  useEffect(()=>{const t=setTimeout(()=>setLoading(false),1100);return()=>clearTimeout(t)},[]);
+  useEffect(()=>{const t=setTimeout(()=>setLoading(false),2000);return()=>clearTimeout(t)},[]);
   useEffect(()=>{if(!menu)return;const onKey=e=>{if(e.key==='Escape')setMenu(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[menu]);
   const filters=['All products','Fuel hoses','Fuel nozzles','Joints & fittings','Valves & parts'];
   const filtered=products.filter(p=>(category==='All products'||p.category===category)&& (p.name+' '+p.sizes+' '+p.category).toLowerCase().includes(search.toLowerCase()));
