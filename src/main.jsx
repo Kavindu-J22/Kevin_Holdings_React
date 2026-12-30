@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { createRoot } from 'react-dom/client';
 import { ArrowUpRight, ArrowRight, ChevronDown, Check, Phone, MapPin, Menu, X, PackageCheck, Wrench, Truck, ShieldCheck, Building2, ClipboardList, HardHat, Settings, MessageCircle, Search, Download, SlidersHorizontal, CircleCheck, Fuel, Clock3, Boxes, ChevronRight } from 'lucide-react';
 import './styles.css';
 
@@ -37,7 +36,7 @@ function Crop({crop, image='products', label, className=''}) {
   return <div className={'photo-crop '+className} style={{aspectRatio:w+'/'+h,'--crop-ratio':w/h}}><img src={'/assets/'+image+'.webp'} alt={label} loading="eager" decoding="async" style={{width:1024/w*100+'%',left:0,top:0,transform:'translate('+(-x/1024*100)+'%,'+(-y/1536*100)+'%)'}}/></div>;
 }
 function WhatsApp({message,children,className='',...rest}) {return <a className={className} href={whatsapp(message)} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>;}
-function App(){
+export function App(){
   const [loading,setLoading]=useState(true);
   const [menu,setMenu]=useState(false);
   const [category,setCategory]=useState('All products');
@@ -97,4 +96,3 @@ function App(){
   <WhatsApp className="floating-wa" aria-label="Chat with Kevin Holdings on WhatsApp"><MessageCircle size={25}/><span>Chat with us</span></WhatsApp>
   </>;
 }
-createRoot(document.getElementById('root')).render(<App/>);

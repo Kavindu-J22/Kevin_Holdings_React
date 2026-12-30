@@ -54,3 +54,17 @@ After changing source code or assets, rebuild the site and redeploy the updated 
 - Fuel station concept imagery and product pictures are illustrative.
 - Check stock, prices, specifications and company contact details before going live.
 - The archive intentionally excludes node_modules, Git history and private hosting configuration.
+
+## SEO and domain settings
+
+The production build pre-renders the React page into `dist/index.html`, including the visible page content, canonical URL, social metadata and JSON-LD. It also creates `dist/robots.txt` and `dist/sitemap.xml`. Vercel preview deployments receive `noindex` metadata and a disallow-all robots file.
+
+- Set `SITE_URL` in the production build environment to the public site origin, without a trailing slash. The default is `https://kevinholdingsreact-6a1h.vercel.app`.
+- Set `GOOGLE_SITE_VERIFICATION` to the exact HTML meta verification token provided by Search Console. Leave it unset until the owner has the token.
+- For Vercel, add both variables under **Project Settings → Environment Variables**, apply the production values to the Production environment, and redeploy.
+- When moving to a custom domain, update `SITE_URL`, add the domain to the Vercel project, and set the old Vercel domain to permanently redirect to the new canonical domain in Vercel domain settings. Then add the new domain property in Search Console, verify ownership, submit `https://YOUR_DOMAIN/sitemap.xml`, and inspect the homepage.
+- Create or claim a Google Business Profile only if the business meets Google's eligibility requirements. Use the verified business name, address, phone and service area; do not add unsupported categories or locations.
+
+The social preview image at `public/assets/kevin-holdings-social.jpg` is generated from the supplied station concept image and brand copy. Product and service schema contains only the prices and service descriptions shown on this website; it does not state stock availability or reviews.
+
+SEO build checks performed: the generated HTML contains pre-rendered page content, canonical and Open Graph/Twitter metadata; the JSON-LD parses; the sitemap is valid XML; and robots.txt references the sitemap. Lighthouse, Search Console indexing, and live browser/device results require the deployed site and were not measured locally.
